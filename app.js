@@ -96,7 +96,7 @@
       return debut(b) - debut(a) || (b.type === "experience") - (a.type === "experience") || D.parcours.indexOf(b) - D.parcours.indexOf(a);
     });
     var bulles = el("ul", { class: "pr-essentielles", "aria-label": "Expériences essentielles" }, essentielles.map(function (e) {
-      return el("li", null, [el("a", { class: "ch-sphere essentiel pr-sphere", href: "#/parcours/" + e.id, "aria-label": texteBulle(e) + " · " + periode(e) + " · Essentiel" }, [
+      return el("li", null, [el("a", { class: "ch-sphere essentiel pr-sphere", href: "#/parcours/" + e.id, "aria-label": texteBulle(e) + " · " + periode(e) + " · Expérience marquante" }, [
         // Insécables : nombre suivi de « m » et point médian restent avec le mot précédent.
         el("b", { text: texteBulle(e).replace(/ ·/g, " ·").replace(/(\d) m\b/g, "$1 m") }), el("span", { class: "pr-periode", text: periode(e) })
       ])]);
@@ -264,7 +264,7 @@
   // Clé de lecture commune au PDF ; les anciennes routes de filtre restent accessibles.
   function legende() {
     return el("div", { class: "ch-legende co-legende-parcours", role: "note", "aria-label": "Légende du parcours" }, [
-      el("span", null, [el("i", { class: "ch-sphere essentiel", "aria-hidden": "true" }), el("strong", { text: "Essentiel" }), " · expérience ou appétence forte"]),
+      el("span", null, [el("i", { class: "ch-sphere essentiel", "aria-hidden": "true" }), el("strong", { text: "Expérience marquante" })]),
       el("span", null, [el("i", { class: "ch-sphere", "aria-hidden": "true" }), "Complément"])
     ]);
   }
@@ -308,7 +308,7 @@
       ? C.svg("text", { x: x + r + 12, y: y + 5, "text-anchor": "start", class: "co-noeud-periode" }, [e.periode])
       : C.svg("text", { x: x, y: y + r + 18, "text-anchor": "middle", class: "co-noeud-periode" }, [e.periode]));
     return C.svg("a", { href: "#/parcours/" + e.id, class: cls,
-      "aria-label": texteBulle(e) + " (" + e.periode + ", " + (essentiel ? "Essentiel, expérience ou appétence forte" : "Complément") + ")" }, contenu);
+      "aria-label": texteBulle(e) + " (" + e.periode + ", " + (essentiel ? "Expérience marquante" : "Complément") + ")" }, contenu);
   }
 
   function anneeDebut(e) { var m = /\d{4}/.exec(e.periode || ""); return m ? +m[0] : null; }
@@ -367,7 +367,7 @@
       return el("li", { class: "co-arret co-arret-charte " + e.type + (e.essentiel ? " essentiel" : "") + (e.important ? " important" : "") }, [el("a", { href: "#/parcours/" + e.id, class: "co-arret-corps" }, [
         el("i", { class: "ch-sphere" + (e.essentiel ? " essentiel" : ""), "aria-hidden": "true" }),
         el("span", { class: "co-arret-titre", text: texteBulle(e) }), el("small", { text: e.periode }),
-        el("span", { class: "visuellement-cache", text: " (" + (e.essentiel ? "Essentiel, expérience ou appétence forte" : "Complément") + ")" })
+        el("span", { class: "visuellement-cache", text: " (" + (e.essentiel ? "Expérience marquante" : "Complément") + ")" })
       ])]);
     }));
     // En-tête réduit à une ligne pour laisser toute la hauteur au chemin.
@@ -389,7 +389,7 @@
       b.essentiel = !!source.essentiel; b.vedette = b.essentiel; b.poids = b.essentiel ? 1.12 : 1;
       b.titre = texteBulle({id: source.id, titre: b.titre}); b.sous = null; b.fond = null;
       b.motif = "assets/spheres/motifs/" + b.id + ".svg";
-      b.aria = b.titre + " · " + (b.essentiel ? "Essentiel, expérience ou appétence forte" : "Complément") + " : ouvrir la fiche";
+      b.aria = b.titre + " · " + (b.essentiel ? "Expérience marquante" : "Complément") + " : ouvrir la fiche";
     });
     var zone = window.Billard.creer(options);
     zone.appendChild(legende());
